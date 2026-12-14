@@ -20,6 +20,7 @@
   }
 
   const frameCount = 38;
+  const floatingThreshold = 0.24;
   const frameDirectory = new URL("../assets/hero-frames/", document.currentScript.src);
   const frameCache = new Map();
   let currentFrame = 0;
@@ -27,13 +28,13 @@
   let ready = false;
   let animationFrame = 0;
 
-  function drawFrame(image) {
+  function drawFrame(image, nextImage, blend) {
     const bounds = imageWrapper.getBoundingClientRect();
     if (!bounds.width || !bounds.height || !image.naturalWidth) {
       return;
     }
 
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.25);
     const canvasWidth = Math.round(bounds.width * pixelRatio);
     const canvasHeight = Math.round(bounds.height * pixelRatio);
 
@@ -43,28 +44,38 @@
     }
 
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    context.globalAlpha = 1;
     context.fillStyle = "#102b25";
     context.fillRect(0, 0, bounds.width, bounds.height);
 
-    const scale = Math.max(bounds.width / image.naturalWidth, bounds.height / image.naturalHeight);
-    const width = image.naturalWidth * scale;
-    const height = image.naturalHeight * scale;
-    context.drawImage(image, (bounds.width - width) / 2, (bounds.height - height) / 2, width, height);
+    function drawScaledFrame(frame, alpha) {
+      const scale = Math.max(bounds.width / frame.naturalWidth, bounds.height / frame.naturalHeight);
+      const width = frame.naturalWidth * scale;
+      const height = frame.naturalHeight * scale;
+      context.globalAlpha = alpha;
+      context.drawImage(frame, (bounds.width - width) / 2, (bounds.height - height) / 2, width, height);
+    }
+
+    drawScaledFrame(image, 1);
+    if (nextImage && nextImage.naturalWidth && blend > 0) {
+      drawScaledFrame(nextImage, blend);
+    }
+    context.globalAlpha = 1;
     canvas.classList.add("is-ready");
     imageWrapper.classList.add("frame-ready");
   }
 
   function pruneCache() {
-    if (frameCache.size <= 9) {
+    if (frameCache.size <= 13) {
       return;
     }
 
     for (const [index, image] of frameCache) {
-      if (frameCache.size <= 9) {
+      if (frameCache.size <= 13) {
         break;
       }
 
-      if (Math.abs(index - currentFrame) > 3 && image.complete) {
+      if (Math.abs(index - currentFrame) > 4 && image.complete) {
         frameCache.delete(index);
       }
     }
@@ -78,8 +89,8 @@
     const image = new Image();
     image.decoding = "async";
     image.onload = () => {
-      if (ready && index === currentFrame) {
-        drawFrame(image);
+      if (ready) {
+        scheduleFrameUpdate();
       }
       pruneCache();
     };
@@ -95,7 +106,7 @@
   }
 
   function preloadNearbyFrames() {
-    for (let offset = -2; offset <= 2; offset += 1) {
+    for (let offset = -3; offset <= 3; offset += 1) {
       const index = currentFrame + offset;
       if (index >= 0 && index < frameCount) {
         requestFrame(index);
@@ -110,16 +121,24 @@
     const progress = scrollRange > 0
       ? Math.min(1, Math.max(0, (window.scrollY - heroTop) / scrollRange))
       : 0;
-    const nextFrame = Math.round(progress * (frameCount - 1));
+    hero.classList.toggle("hero-details-visible", progress > 0);
+    hero.classList.toggle("hero-floating-visible", progress >= floatingThreshold);
+    const framePosition = progress * (frameCount - 1);
+    const lowerFrame = Math.floor(framePosition);
+    const upperFrame = Math.min(frameCount - 1, lowerFrame + 1);
+    const blend = framePosition - lowerFrame;
+    currentFrame = Math.round(framePosition);
 
-    if (nextFrame === currentFrame) {
-      return;
-    }
-
-    currentFrame = nextFrame;
-    const image = requestFrame(currentFrame);
-    if (image.complete && image.naturalWidth) {
-      drawFrame(image);
+    const lowerImage = requestFrame(lowerFrame);
+    const upperImage = requestFrame(upperFrame);
+    if (lowerImage.complete && lowerImage.naturalWidth) {
+      drawFrame(
+        lowerImage,
+        upperImage.complete && upperImage.naturalWidth ? upperImage : null,
+        blend
+      );
+    } else if (upperImage.complete && upperImage.naturalWidth) {
+      drawFrame(upperImage, null, 0);
     }
 
     preloadNearbyFrames();
