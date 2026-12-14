@@ -430,7 +430,13 @@ h1, h2, h3, h4, .brand-name {
 .footer-editorial {
   position: relative;
   overflow: hidden;
-  background: var(--forest-deep);
+  background-color: var(--forest-deep);
+  background-image:
+    linear-gradient(rgba(7, 28, 23, 0.82), rgba(7, 28, 23, 0.92)),
+    url("../assets/footer.jpg");
+  background-position: center 25%;
+  background-size: cover, cover;
+  background-repeat: no-repeat;
   color: #fff;
 }
 .footer-editorial::before {
@@ -530,9 +536,11 @@ body {
   color: #fff;
   background-color: #102b25;
   background-image:
-    linear-gradient(rgba(16, 43, 37, 0.92), rgba(16, 43, 37, 0.96)),
-    url("../assets/topographic-lines.svg");
-  background-size: auto, 720px 720px;
+    linear-gradient(rgba(16, 43, 37, 0.85), rgba(16, 43, 37, 0.95)),
+    url("../assets/routes.jpg");
+  background-position: center, center 58%;
+  background-size: cover, cover;
+  background-repeat: no-repeat;
 }
 
 #treks .section-title { color: #fff; }
@@ -545,15 +553,93 @@ body {
   background: #f1f2ed;
 }
 
+.journey-promise {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background:
+    linear-gradient(105deg, rgba(7, 26, 21, 0.97) 12%, rgba(13, 41, 35, 0.84) 58%, rgba(13, 41, 35, 0.68)),
+    url("../assets/himalaya.jpg") center top / cover no-repeat;
+}
+
+.journey-promise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../assets/topographic-lines.svg");
+  background-size: 720px 720px;
+  background-position: 100% 20%;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.journey-promise .section-title { color: #fff; }
+.journey-promise .section-kicker { color: #ffb18e; }
+.journey-promise .promise-card {
+  position: relative;
+  min-height: 280px;
+  overflow: hidden;
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.075);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 22px 55px rgba(4, 20, 16, 0.18);
+  transition: transform .28s ease, border-color .28s ease, background .28s ease;
+}
+.journey-promise .promise-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 177, 142, 0.55);
+  background: rgba(255, 255, 255, 0.11);
+}
+.journey-promise .promise-card h3 { color: #fff; }
+.journey-promise .promise-card p { color: rgba(255, 255, 255, 0.76); }
+.promise-number {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  color: rgba(255, 255, 255, 0.32);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+.promise-icon {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 1.65rem;
+  place-items: center;
+  border: 1px solid rgba(255, 177, 142, 0.48);
+  border-radius: 50%;
+  background: rgba(168, 70, 42, 0.18);
+  color: #ffc2a6;
+  font-size: 1.35rem;
+}
+.btn-light-promise {
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  background: #fff;
+  color: var(--forest-deep);
+  box-shadow: 0 14px 34px rgba(4, 20, 16, 0.16);
+}
+.btn-light-promise:hover,
+.btn-light-promise:focus-visible {
+  border-color: #fff;
+  background: #ffc2a6;
+  color: var(--forest-deep);
+  transform: translateY(-2px);
+}
+
 #instagram.instagram-section {
   position: relative;
   overflow: hidden;
   color: #fff;
   background-color: #102b25;
   background-image:
-    linear-gradient(rgba(16, 43, 37, 0.94), rgba(16, 43, 37, 0.97)),
-    url("../assets/topographic-lines.svg");
-  background-size: auto, 720px 720px;
+    linear-gradient(105deg, rgba(7, 26, 21, 0.94), rgba(13, 41, 35, 0.82)),
+    url("../assets/himalaya2.jpg");
+  background-position: center, top 58%;
+  background-size: cover, cover;
+  background-repeat: no-repeat;
 }
 
 #instagram .section-title { color: #fff; }
