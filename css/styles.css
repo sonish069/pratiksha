@@ -545,6 +545,71 @@ body {
   background: #f1f2ed;
 }
 
+#instagram.instagram-section {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background-color: #102b25;
+  background-image:
+    linear-gradient(rgba(16, 43, 37, 0.94), rgba(16, 43, 37, 0.97)),
+    url("../assets/topographic-lines.svg");
+  background-size: auto, 720px 720px;
+}
+
+#instagram .section-title { color: #fff; }
+#instagram .section-kicker { color: #ffb18e; }
+#instagram .text-muted-slate { color: rgba(255, 255, 255, 0.78) !important; }
+
+.btn-instagram {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+
+.btn-instagram:hover,
+.btn-instagram:focus-visible {
+  border-color: #fff;
+  background: #fff;
+  color: var(--forest-deep);
+}
+
+.instagram-post {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1 / 1.15;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.instagram-post img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 450ms ease;
+}
+
+.instagram-post:hover img,
+.instagram-post:focus-visible img {
+  transform: scale(1.05);
+}
+
+.instagram-post-caption {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: 2rem 1rem .85rem;
+  background: linear-gradient(transparent, rgba(7, 23, 19, 0.86));
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.instagram-post-caption i { font-size: 1.1rem; }
+
 #inquiry.bg-white {
   background-color: #f7f6f0 !important;
   background-image: url("../assets/topographic-lines.svg");
