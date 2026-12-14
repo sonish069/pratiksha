@@ -17,7 +17,15 @@
       difficulty: "Challenging",
       altitude: "5,106 m · Larkya La",
       categories: ["favorite", "remote"],
-      image: "mountain-0001.jpg",
+      image: "assets/treks/manaslu-circuit.jpg",
+      imageAlt: "Mount Manaslu seen on the Manaslu Circuit in Nepal",
+      photoCredit: {
+        title: "Manaslu Circuit Trek- Mountain",
+        author: "MITESHSTHA",
+        source: "https://commons.wikimedia.org/wiki/File:Manaslu_Circuit_Trek-_Mountain.jpg",
+        license: "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+        licenseName: "CC BY-SA 4.0"
+      },
       summary: "A quieter high-altitude circuit crossing Larkya La, with a steady pace and time to acclimatize.",
       highlights: [
         "Cross the Larkya La pass (5,106 m)",
@@ -34,7 +42,15 @@
       difficulty: "Moderate",
       altitude: "Up to 4,500 m",
       categories: ["favorite", "annapurna"],
-      image: "mountain-0015.jpg",
+      image: "assets/treks/mardi-himal.jpg",
+      imageAlt: "Sunrise over Mardi Himal and the Annapurna range",
+      photoCredit: {
+        title: "Sunrise from Mardi",
+        author: "Smk369",
+        source: "https://commons.wikimedia.org/wiki/File:Sunrise_from_Mardi.jpg",
+        license: "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+        licenseName: "CC BY-SA 4.0"
+      },
       summary: "A compact ridge walk with close-up Himalayan views and flexible daily stages.",
       highlights: [
         "Follow forest trails onto the high ridgeline",
@@ -51,7 +67,15 @@
       difficulty: "Moderate",
       altitude: "4,130 m",
       categories: ["annapurna"],
-      image: "mountain-0029.jpg",
+      image: "assets/treks/annapurna-base-camp.jpg",
+      imageAlt: "Snow-covered Annapurna Base Camp beneath the surrounding peaks",
+      photoCredit: {
+        title: "Annapurna Base Camp with snow",
+        author: "Samdesherpa",
+        source: "https://commons.wikimedia.org/wiki/File:Annapurna_Base_Camp_with_snow.jpg",
+        license: "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+        licenseName: "CC BY-SA 4.0"
+      },
       summary: "A gradual approach through mountain villages into the dramatic Annapurna Sanctuary.",
       highlights: [
         "Reach the Annapurna Sanctuary and base camp",
@@ -68,7 +92,15 @@
       difficulty: "Challenging",
       altitude: "5,416 m · Thorong La",
       categories: ["annapurna", "remote"],
-      image: "mountain-0043.jpg",
+      image: "assets/treks/annapurna-circuit-thorong-la.jpg",
+      imageAlt: "High-altitude trail approaching Thorong La Pass",
+      photoCredit: {
+        title: "Trekking trail to Thorong Pass",
+        author: "AjayKumarShrestha",
+        source: "https://commons.wikimedia.org/wiki/File:Trekking_trail_to_Thorong_Pass.JPG",
+        license: "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+        licenseName: "CC BY-SA 4.0"
+      },
       summary: "A varied high-pass journey from subtropical valleys to the crossing of Thorong La.",
       highlights: [
         "Cross Thorong La pass (5,416 m)",
@@ -85,7 +117,15 @@
       difficulty: "Challenging",
       altitude: "5,364 m · Base Camp",
       categories: ["remote"],
-      image: "mountain-0057.jpg",
+      image: "assets/treks/everest-base-camp.jpg",
+      imageAlt: "Khumbutse peak, Khumbu Glacier, and Everest Base Camp in Nepal",
+      photoCredit: {
+        title: "Khumbutse",
+        author: "Peellden",
+        source: "https://commons.wikimedia.org/wiki/File:Khumbutse.jpg",
+        license: "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+        licenseName: "CC BY-SA 3.0"
+      },
       summary: "A classic Khumbu journey with planned acclimatization and time to explore Sherpa villages.",
       highlights: [
         "Trek through the Khumbu valley and Sherpa communities",
@@ -102,7 +142,8 @@
       difficulty: "Personalized",
       altitude: "Set by route",
       categories: ["yoga"],
-      image: "mountain-0075.jpg",
+      image: "assets/hero-frames/mountain-0075.jpg",
+      imageAlt: "Himalayan mountain scenery",
       summary: "A private itinerary shaped around your interests, with optional trail mobility and photography stops.",
       highlights: [
         "Choose a route and walking pace together",
@@ -127,15 +168,24 @@
     const column = document.createElement("div");
     column.className = "col-md-6 col-xl-4 trek-route";
     column.dataset.categories = route.categories.join(" ");
+    const photoCredit = route.photoCredit
+      ? `<small class="trek-photo-credit">
+          Photo: <a href="${escapeHtml(route.photoCredit.source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(route.photoCredit.title)}</a>
+          by ${escapeHtml(route.photoCredit.author)} ·
+          <a href="${escapeHtml(route.photoCredit.license)}" target="_blank" rel="noopener noreferrer">${escapeHtml(route.photoCredit.licenseName)}</a>
+          · resized
+        </small>`
+      : "";
     column.innerHTML = `
       <article class="trek-card">
         <div class="trek-card-image">
           <img
-            src="assets/hero-frames/${escapeHtml(route.image)}"
-            alt="Himalayan mountain scenery"
+            src="${escapeHtml(route.image)}"
+            alt="${escapeHtml(route.imageAlt)}"
             loading="lazy"
             decoding="async"
           />
+          ${photoCredit}
         </div>
         <div class="trek-card-header">
           ${route.categories.includes("favorite") ? '<span class="trek-favorite-ribbon">Signature Favorite</span>' : ""}
