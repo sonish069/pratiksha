@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Redirect every HTTP request to HTTPS while preserving the path and query string.
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301,NE]
+
+# Enable HSTS after HTTPS has been established.
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
