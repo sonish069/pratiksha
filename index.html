@@ -156,14 +156,15 @@
           <div class="col-md-6 hero-visual">
             <div class="hero-visual-frame">
               <div class="hero-image-wrapper">
-                <!-- Editorial Himalayan landscape illustration / photo fallback -->
+                <!-- First frame remains visible until the scroll sequence is ready. -->
                 <img
-                  src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80"
+                  src="assets/hero-frames/mountain-0001.jpg"
                   alt="Himalayan mountain landscape in Nepal"
                   class="hero-img"
                   loading="eager"
-                  data-parallax-speed="0.22"
+                  aria-hidden="true"
                 />
+                <canvas class="hero-img hero-frame-canvas" aria-hidden="true"></canvas>
                 <div class="hero-overlay-gradient" aria-hidden="true"></div>
                 <div class="hero-map-layer" data-parallax-speed="-0.11"></div>
                 <div class="hero-caption-badge" data-parallax-speed="0.08">
@@ -734,5 +735,6 @@
   ></script>
   <!-- Custom JavaScript -->
   <script src="js/main.js"></script>
+  <script src="js/hero-frames.js"></script>
 </body>
 </html>
