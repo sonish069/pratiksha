@@ -8,14 +8,44 @@
     name="description"
     content="Safe, culturally grounded Himalayan trekking with Pratiksha Khanal. 7+ years guiding experience across Manaslu Circuit, Mardi Himal, Annapurna, and Everest regions from Pokhara, Nepal."
   />
+  <link rel="canonical" href="https://khanalpratiksha.com.np/" />
+  <meta name="theme-color" content="#102b25" />
+
+  <!-- Social sharing metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pratiksha Khanal — Mountain Guide" />
+  <meta property="og:title" content="Pratiksha Khanal — Senior Trek Leader &amp; Mountain Guide in Nepal" />
+  <meta
+    property="og:description"
+    content="Safe, culturally grounded Himalayan trekking with Pratiksha Khanal. 7+ years guiding experience from Pokhara, Nepal."
+  />
+  <meta property="og:url" content="https://khanalpratiksha.com.np/" />
+  <meta property="og:image" content="https://khanalpratiksha.com.np/assets/himalaya.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pratiksha Khanal — Senior Trek Leader &amp; Mountain Guide in Nepal" />
+  <meta
+    name="twitter:description"
+    content="Safe, culturally grounded Himalayan trekking with Pratiksha Khanal. 7+ years guiding experience from Pokhara, Nepal."
+  />
+  <meta name="twitter:image" content="https://khanalpratiksha.com.np/assets/himalaya.jpg" />
+
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
   <!-- Google Fonts: Playfair Display (Editorial Headings) & Manrope (Body & UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
     rel="stylesheet"
+  />
+
+  <!-- Hero's first frame is the largest above-the-fold asset; load it first. -->
+  <link
+    rel="preload"
+    as="image"
+    href="assets/hero-frames/mountain-0001.jpg"
+    fetchpriority="high"
   />
 
   <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons via CDN -->
@@ -146,11 +176,11 @@
                 </div>
               </div>
 
-              <div class="d-flex flex-wrap gap-3 mb-4">
-                <a href="#treks" class="btn btn-pine btn-lg px-4">
+              <div class="d-flex flex-wrap gap-3 mb-4 mt-5">
+                <a href="#treks" class="btn btn-pine btn-md py-3 px-4">
                   Explore Treks <i class="bi bi-arrow-down-short ms-1" aria-hidden="true"></i>
                 </a>
-                <a href="#inquiry" class="btn btn-outline-pine btn-lg px-4">
+                <a href="#inquiry" class="btn btn-outline-pine btn-md py-3 px-4">
                   Request Dates
                 </a>
               </div>
@@ -166,6 +196,8 @@
                   alt="Himalayan mountain landscape in Nepal"
                   class="hero-img"
                   loading="eager"
+                  fetchpriority="high"
+                  decoding="async"
                   aria-hidden="true"
                 />
                 <canvas class="hero-img hero-frame-canvas" aria-hidden="true"></canvas>
@@ -666,6 +698,10 @@
             <div class="inquiry-card p-4 p-md-5 rounded-4 reveal">
               <form id="trekInquiryForm" action="send.php" method="post" novalidate>
                 <div class="row g-3">
+                  <div class="d-none" aria-hidden="true">
+                    <label for="website">Leave this field empty</label>
+                    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+                  </div>
                   <div class="col-12">
                     <div id="formStatus" class="alert alert-danger d-none mb-0" role="alert"></div>
                   </div>
@@ -692,6 +728,7 @@
                       autocomplete="tel"
                       inputmode="tel"
                       maxlength="25"
+                      pattern="[0-9+\s().\-]{7,25}"
                       placeholder="e.g., +977 98..."
                     />
                   </div>
@@ -836,7 +873,7 @@
           <ul class="list-unstyled small d-grid gap-2 mb-3 text-white-50">
             <li><i class="bi bi-geo-alt me-2"></i>Lakeside, Pokhara, Nepal</li>
             <li><a href="mailto:contact@khanalpratiksha.com.np" class="text-white-50"><i class="bi bi-envelope me-2"></i>contact@khanalpratiksha.com.np</a></li>
-            <li><a href="https://www.instagram.com/passagetoparadise_nepal" target="_blank" class="text-white-50"><i class="bi bi-instagram me-2"></i>@passagetoparadise_nepal</a></li>
+            <li><a href="https://www.instagram.com/passagetoparadise_nepal" target="_blank" rel="noopener noreferrer" class="text-white-50"><i class="bi bi-instagram me-2"></i>@passagetoparadise_nepal</a></li>
           </ul>
         </div>
       </div>
@@ -903,10 +940,11 @@
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
     crossorigin="anonymous"
+    defer
   ></script>
   <!-- Custom JavaScript -->
-  <script src="js/main.js"></script>
-  <script src="js/trek-routes.js"></script>
-  <script src="js/hero-frames.js"></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/trek-routes.js" defer></script>
+  <script src="js/hero-frames.js" defer></script>
 </body>
 </html>

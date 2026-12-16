@@ -20,8 +20,13 @@
   }
 
   const frameCount = 38;
-  const floatingThreshold = 0.24;
   const frameDirectory = new URL("../assets/hero-frames/", document.currentScript.src);
+
+  function easeInOut(value) {
+    return value < 0.5
+      ? 2 * value * value
+      : 1 - Math.pow(-2 * value + 2, 2) / 2;
+  }
   const frameCache = new Map();
   let currentFrame = 0;
   let initialized = false;
@@ -116,14 +121,13 @@
 
   function updateFrame() {
     animationFrame = 0;
-    const scrollRange = hero.offsetHeight - stickyContent.offsetHeight;
     const heroTop = hero.getBoundingClientRect().top + window.scrollY;
-    const progress = scrollRange > 0
-      ? Math.min(1, Math.max(0, (window.scrollY - heroTop) / scrollRange))
-      : 0;
+    const scrollRange = Math.max(1, hero.offsetHeight);
+    const progress = Math.min(1, Math.max(0, (window.scrollY - heroTop) / scrollRange));
     hero.classList.toggle("hero-details-visible", progress > 0);
-    hero.classList.toggle("hero-floating-visible", progress >= floatingThreshold);
-    const framePosition = progress * (frameCount - 1);
+    hero.classList.toggle("hero-floating-visible", progress > 0);
+    const frameProgress = easeInOut(Math.min(1, progress / 0.15));
+    const framePosition = frameProgress * (frameCount - 1);
     const lowerFrame = Math.floor(framePosition);
     const upperFrame = Math.min(frameCount - 1, lowerFrame + 1);
     const blend = framePosition - lowerFrame;

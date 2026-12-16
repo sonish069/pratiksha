@@ -65,7 +65,6 @@ h1, h2, h3, h4, .brand-name {
 .skip-link:focus { top: 1rem; }
 
 /* Navigation */
-.sticky-top { z-index: 1020; padding: .75rem 0 0; }
 .navbar-editorial {
   width: calc(100% - 2rem);
   max-width: 1180px;
@@ -107,7 +106,7 @@ h1, h2, h3, h4, .brand-name {
 .navbar-editorial .nav-link.active { color: var(--accent); }
 
 /* Buttons */
-.btn { border-radius: 999px; font-weight: 800; letter-spacing: -.01em; transition: .25s ease; }
+.btn { border-radius: 999px; font-weight: 800; letter-spacing: -.01em; transition: .25s ease-in-out; }
 .btn-lg { padding: .82rem 1.35rem; }
 .btn-pine, .btn-terracotta {
   border: 1px solid transparent;
@@ -251,7 +250,7 @@ h1, h2, h3, h4, .brand-name {
   border-radius: 1.25rem;
   background: var(--forest);
 }
-.hero-img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease; }
+.hero-img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease-in-out; }
 .hero-visual-frame:hover .hero-img { transform: scale(1.025); }
 .hero-overlay-gradient {
   position: absolute; inset: 0;
@@ -292,7 +291,12 @@ h1, h2, h3, h4, .brand-name {
   box-shadow: 0 16px 44px rgba(30,62,53,.07);
 }
 .philosophy-card, .credential-card { padding: 1.5rem; }
-.philosophy-card, .credential-card, .testimonial-card { transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
+.philosophy-card p,
+.trek-card .p-4 p {
+  font-size: .95rem;
+  line-height: 1.7;
+}
+.philosophy-card, .credential-card, .testimonial-card { transition: transform .28s ease-in-out, box-shadow .28s ease-in-out, border-color .28s ease-in-out; }
 .philosophy-card:hover, .credential-card:hover, .testimonial-card:hover {
   transform: translateY(-6px);
   border-color: rgba(168,70,42,.3);
@@ -330,11 +334,11 @@ h1, h2, h3, h4, .brand-name {
   background: var(--glass);
   backdrop-filter: blur(18px);
   box-shadow: 0 16px 44px rgba(30,62,53,.08);
-  transition: transform .32s ease, box-shadow .32s ease;
+  transition: transform .32s ease-in-out, box-shadow .32s ease-in-out;
 }
 .trek-card:hover { transform: translateY(-8px); box-shadow: 0 28px 58px rgba(30,62,53,.14); }
 .trek-card-image { position: relative; height: 210px; overflow: hidden; }
-.trek-card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .65s ease; }
+.trek-card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .65s ease-in-out; }
 .trek-card:hover .trek-card-image img { transform: scale(1.04); }
 .trek-card-image::after {
   content: "";
@@ -451,12 +455,11 @@ h1, h2, h3, h4, .brand-name {
   box-shadow: 0 0 0 55px rgba(255,255,255,.025);
 }
 .footer-editorial h3 { color: #fff; }
-.footer-link { color: rgba(255,255,255,.82); text-decoration: none; transition: .2s ease; }
+.footer-link { color: rgba(255,255,255,.82); text-decoration: none; transition: .2s ease-in-out; }
 .footer-link:hover { color: #fff; }
 .footer-editorial .text-white-50 { color: rgba(255,255,255,.78) !important; }
 
 @media (max-width: 991.98px) {
-  .sticky-top { padding-top: .45rem; }
   .navbar-editorial { width: calc(100% - 1rem); }
   .navbar-collapse {
     margin-top: .8rem;
@@ -518,7 +521,7 @@ body {
 
 .hero-img {
   filter: grayscale(0.82) contrast(1.04);
-  transition: filter 900ms ease, transform 1.2s ease;
+  transition: filter 900ms ease-in-out, transform 1.2s ease-in-out;
 }
 
 .hero-visual-frame:hover .hero-img {
@@ -558,7 +561,7 @@ body {
   overflow: hidden;
   color: #fff;
   background:
-    linear-gradient(105deg, rgba(7, 26, 21, 0.97) 12%, rgba(13, 41, 35, 0.84) 58%, rgba(13, 41, 35, 0.68)),
+    linear-gradient(105deg, rgba(7, 26, 21, 0.97) 12%, rgba(13, 41, 35, 0.90) 58%, rgba(13, 41, 35, 0.80)),
     url("../assets/himalaya.jpg") center top / cover no-repeat;
 }
 
@@ -582,18 +585,18 @@ body {
   padding: 2rem;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 1.25rem;
-  background: rgba(255, 255, 255, 0.075);
+  background: rgba(255, 255, 255, 0.09);
   backdrop-filter: blur(12px);
   box-shadow: 0 22px 55px rgba(4, 20, 16, 0.18);
-  transition: transform .28s ease, border-color .28s ease, background .28s ease;
+  transition: transform .28s ease-in-out, border-color .28s ease-in-out, background .28s ease-in-out;
 }
 .journey-promise .promise-card:hover {
   transform: translateY(-6px);
   border-color: rgba(255, 177, 142, 0.55);
-  background: rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.13);
 }
 .journey-promise .promise-card h3 { color: #fff; }
-.journey-promise .promise-card p { color: rgba(255, 255, 255, 0.76); }
+.journey-promise .promise-card p { color: rgba(255, 255, 255, 0.85); }
 .promise-number {
   position: absolute;
   top: 1.25rem;
@@ -673,7 +676,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 450ms ease;
+  transition: transform 450ms ease-in-out;
 }
 
 .instagram-post:hover img,
@@ -764,24 +767,37 @@ body {
 /* Scroll and entrance motion */
 html.motion-ready .reveal {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(35px);
   transition:
-    opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: var(--reveal-delay, 0ms);
+    opacity 220ms ease-in-out,
+    transform 220ms ease-in-out;
+  transition-delay: 0ms;
 }
 
 html.motion-ready .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+  transition:
+    opacity 700ms ease-in-out,
+    transform 700ms ease-in-out;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.motion-ready .reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 220ms ease-in-out,
+    transform 220ms ease-in-out;
+  transition-delay: 0ms;
 }
 
 html.motion-ready .navbar-editorial {
-  animation: nav-arrive 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: nav-arrive 650ms ease-in-out both;
 }
 
 html.motion-ready .hero-intro-panel > * {
-  animation: rise-in 760ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: rise-in 760ms ease-in-out both;
 }
 
 html.motion-ready .hero-intro-panel > :nth-child(1) { animation-delay: 80ms; }
@@ -790,7 +806,7 @@ html.motion-ready .hero-intro-panel > :nth-child(3) { animation-delay: 240ms; }
 html.motion-ready .hero-intro-panel > :nth-child(4) { animation-delay: 320ms; }
 
 html.motion-ready .hero-visual-frame {
-  animation: image-arrive 950ms cubic-bezier(0.2, 0.7, 0.2, 1) 180ms both;
+  animation: image-arrive 950ms ease-in-out 180ms both;
 }
 
 @keyframes rise-in {
@@ -875,20 +891,6 @@ body.mobile-nav-open::after {
   padding-block: 0 !important;
   color: #fff;
   background: #102b25;
-}
-
-.hero-section.has-scroll-frames {
-  height: max(200svh, calc(100svh + 800px));
-  min-height: 0;
-  align-items: flex-start;
-  overflow: clip;
-}
-
-.hero-section.has-scroll-frames > .container {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  min-height: max(800px, 100svh);
 }
 
 .hero-section::before,
@@ -992,8 +994,8 @@ body.mobile-nav-open::after {
 
 .hero-section.has-scroll-frames .hero-intro-copy {
   transition:
-    opacity .5s ease,
-    transform .5s cubic-bezier(.2,.7,.2,1),
+    opacity .5s ease-in-out,
+    transform .5s ease-in-out,
     visibility 0s linear .5s;
 }
 
@@ -1007,8 +1009,8 @@ body.mobile-nav-open::after {
   pointer-events: none;
   transform: translateY(28px);
   transition:
-    opacity .5s ease,
-    transform .5s cubic-bezier(.2,.7,.2,1),
+    opacity .5s ease-in-out,
+    transform .5s ease-in-out,
     visibility 0s linear .5s;
 }
 
@@ -1025,7 +1027,7 @@ body.mobile-nav-open::after {
   visibility: visible;
   pointer-events: auto;
   transform: translateY(0);
-  transition-delay: .08s, .08s, 0s;
+  transition-delay: 0s;
 }
 
 .hero-stats {
@@ -1083,7 +1085,7 @@ body.mobile-nav-open::after {
   filter: brightness(.68) saturate(.82);
   transform: translate3d(0, var(--parallax-offset, 0px), 0) scale(1.14);
   will-change: transform;
-  transition: filter 700ms ease;
+  transition: filter 700ms ease-in-out;
 }
 
 .hero-frame-canvas {
@@ -1152,8 +1154,8 @@ body.mobile-nav-open::after {
   pointer-events: none;
   transform: translateY(14px);
   transition:
-    opacity .55s ease,
-    transform .55s cubic-bezier(.2,.7,.2,1),
+    opacity .55s ease-in-out,
+    transform .55s ease-in-out,
     visibility 0s linear .55s;
 }
 
@@ -1161,7 +1163,7 @@ body.mobile-nav-open::after {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
-  transition-delay: .65s, .65s, 0s;
+  transition-delay: 0s;
 }
 
 .hero-floating-point {
